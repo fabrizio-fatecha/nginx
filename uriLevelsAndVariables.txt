@@ -1,0 +1,82 @@
+events {}
+
+http {
+
+	# types {
+	# 	types/html html;
+	# 	types/css css;
+	# }
+
+	include mime.types;
+
+	server {
+		listen 80;
+		server_name 138.68.44.42;
+		root /home/sites/demo;
+
+		index index.html;
+
+
+		#---------------------------URI LEVELS--------------------------------------------------
+
+                #Exact match , only /bark will return this
+                location = /bark { 
+                        return 200 'Bark from NGINX "/bark" location. -EXACT MATCH';
+                }
+
+		 #Regex match , /speak0 ... /speak9 will return this
+                location ^~ /bark {
+                        return 200 'Bark from NGINX "/b" location. -PREFERENTIAL MATCH';
+                }
+
+      		#Regex match , /call0 ... /call9 will return this
+                location ~ /call[0-9] {
+                        return 200 'Call from NGINX "/call[0-9]" location. -REGEX MATCH KEY SENSITIVE';
+                }
+
+
+                #Regex match , /speak0 ... /speak9 will return this
+                location ~* /speak[0-9] {
+                        return 200 'Speak from NGINX "/speak[0-9]" location. -REGEX MATCH KEY INSENSITIVE';
+                }
+		
+		#Prefix match everything starting with /greet will return this
+		location /greet {
+			return 200 'Hello from NGINX "/greet" location. -PREFIX MATCH';
+		}
+
+		
+		#-------------------------VARIABLES-----------------------------------------------------
+
+
+
+		location /inspect {
+			return 200 "$host\n$uri\n$args\nName : $arg_name";
+		}
+
+		location = /auth {
+			if ($arg_user = admin) {
+				return 200 "authorized";
+			}
+
+			return 403;	
+		}
+
+
+		set $weekend 'No';
+
+		if ( $date_local ~ 'Saturday|Sunday' ) {
+			set $weekend 'Yes';
+		}
+
+		location = /weekend {
+			if ( $weekend = 'No' ) {
+				return 403 "You can't call me on weekends\nDate : $date_local";	
+			}
+
+			return 200 "You might call me\nDate : $date_local";
+		}
+
+
+	}
+}
