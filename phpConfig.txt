@@ -1,0 +1,32 @@
+# we should change nobody to www-data
+
+user www-data;
+events {}
+http {
+
+        # types {
+        #       types/html html;
+        #       types/css css;
+        # }
+
+        include mime.types;
+
+        server {
+                listen 80;
+                server_name 138.68.44.42;
+                root /home/sites/demo;
+
+                index index.php index.html;
+
+                location / {
+                        try_files $uri $uri/ =404;
+                }
+
+                location ~\.php$ {
+                        include fastcgi.conf;
+                        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+                }
+
+
+        }
+}

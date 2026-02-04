@@ -1,0 +1,54 @@
+events {}
+
+http {
+
+	# types {
+	# 	types/html html;
+	# 	types/css css;
+	# }
+
+	include mime.types;
+
+	server {
+		listen 80;
+		server_name 138.68.44.42;
+		root /home/sites/demo;
+
+		index index.html;
+
+		#---------------------------REWRITES AND REDIRECTS--------------------------------------------------
+
+		# the rewrite , changes the URL internally.
+
+
+		# the last parameter indicates the last rewrite rule to be processed.
+		rewrite ^/user/\w+ /greet last;
+		
+		rewrite ^/user/(\w+) /caught/$1;
+
+		location = /caught/prisoner {
+			return 307 https://www.shutterstock.com/image-photo/sad-crying-prisoner-behind-bars-260nw-2644059219.jpg;
+		}
+
+
+
+
+		location = /greet {
+			return 200 "Hello, User!\n";
+		}
+
+
+		location = /host {
+			return 200 $host;
+		}
+
+		# the redirect , changes the URL externally.
+
+		location = /golden {
+			return 307 https://images.pexels.com/photos/3426870/pexels-photo-3426870.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500;
+		}
+
+
+
+	}
+}

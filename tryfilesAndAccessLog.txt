@@ -1,0 +1,42 @@
+http {
+
+        # types {
+        #       types/html html;
+        #       types/css css;
+        # }
+
+        include mime.types;
+
+        server {
+                listen 80;
+                server_name 138.68.44.42;
+                root /home/sites/demo;
+
+                #---------------------------TRY FILES--------------------------------------------------
+
+                # tge 
+
+                try_files $uri @friendly_404;
+
+                location @friendly_404 {
+                        return 404 "The requested resource was not found on this server.\n";
+                }
+
+
+
+                location = /greet {
+                        return 200 "Hello, User!\n";
+                }
+
+
+                #---------------------------access_log--------------------------------------------------
+
+                location /secure {
+                        # access_log off; () => 'With this we turn off logging.';
+                        access_log /var/log/nginx/secure.access.log;
+                        return 200 "Welcome to secure area.";
+                }
+
+
+        }
+}
